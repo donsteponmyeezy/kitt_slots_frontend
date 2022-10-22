@@ -1,0 +1,246 @@
+.board {
+  position: relative;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-image: url(../assets/img/back.png);
+}
+
+.slot-box {
+  position: absolute;
+  width: 100%;
+  max-width: 850px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@media only screen and (max-width: 1023px) {
+  .slot-box {
+    max-width: 650px;
+  }
+}
+
+.slot-box .box-img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.slot-items {
+  position: absolute;
+  display: flex;
+  flex-direction: row;
+  height: 85%;
+  top: 0;
+  margin: 4% 3% 0 2.5%;
+  overflow: hidden;
+}
+
+.column-items {
+  flex: 1 0 auto;
+  width: 25%;
+}
+
+.slot-item {
+  margin-top: 4%;
+  margin-bottom: 17%;
+}
+
+.column-items .slot-item img {
+  width: 100%;
+}
+
+.item-list-play {
+  animation: goaround 0.2s linear infinite;
+}
+
+.item-list {
+  animation: stop 0.5s ease-out forwards;
+}
+
+@keyframes goaround {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-500px);
+  }
+}
+
+@keyframes stop {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-90px);
+  }
+  75% {
+    transform: translateY(-80px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.top-board {
+  position: absolute;
+  width: inherit;
+  top: 0;
+}
+
+.top-board .board-left {
+  position: fixed;
+  width: 15%;
+}
+
+.top-board .board-left img {
+  width: 100%;
+}
+
+.top-board .board-top {
+  position: fixed;
+  width: 35%;
+  max-width: 500px;
+  left: 50%;
+  transform: translate(-50%, 0);
+  margin: 0 auto;
+}
+
+.top-board .board-top img {
+  width: 100%;
+}
+
+.top-board .board-right {
+  position: fixed;
+  width: 15%;
+  right: 0;
+}
+
+.top-board .board-right img {
+  width: 100%;
+}
+
+.footer {
+  position: fixed;
+  height: 10vh;
+  width: 100%;
+  bottom: 0;
+  background-color: #543543;
+}
+
+.footer button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+}
+
+#spin-btn {
+  margin-top: 5px;
+}
+
+.board-nft {
+  position: fixed;
+  bottom: 10px;
+  right: 280px;
+  width: 400px;
+}
+
+@media(max-width: 1690px) {
+  .board-nft img {
+    width: 600px;
+  }
+  .board-nft {
+    width: 300px;
+    right: 200px;
+  }
+}
+
+@media(max-width: 1500px) {
+  .board-nft img {
+    width: 500px;
+  }
+  .board-nft {
+    width: 300px;
+    right: 100px;
+  }
+}
+
+@media(max-width: 1300px) {
+  .board-nft img {
+    width: 400px;
+  }
+  .board-nft {
+    width: 300px;
+    right: 25px;
+  }
+}
+
+@media(max-width: 1200px) {
+  .board-nft img {
+    width: 300px;
+  }
+  .board-nft {
+    width: 300px;
+    right: -50px;
+  }
+}
+
+@media(max-width: 800px) {
+  .board-nft img {
+    width: 180px;
+  }
+  .board-nft {
+    width: 300px;
+    right: -80px;
+    bottom: 100px;
+  }
+}
+
+@media(max-width: 450px) {
+  .board-nft img {
+    width: 180px;
+  }
+  .board-nft {
+    width: 300px;
+    right: -90px;
+    bottom: 120px;
+  }
+}
+
+@media(max-width: 380px) {
+  .board-nft img {
+    width: 180px;
+  }
+  .board-nft {
+    width: 300px;
+    right: -90px;
+    bottom: 55px;
+  }
+}
+
+/* @media(max-width: 1690px) {
+  .board-nft {
+    width: 300px;
+  }
+}
+
+@media(max-width: 1550px) {
+  .board-nft {
+    width: 250px;
+  }
+}
+
+@media(max-width: 1400px) {
+  .board-nft {
+    width: 100px;
+    height: 200px;
+    bottom: 500px;
+    right: 400px;
+  }
+} */
+
+
