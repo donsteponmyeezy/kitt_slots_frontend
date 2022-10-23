@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./board.css";
 
 import Box from "../assets/img/box.png";
@@ -11,11 +11,31 @@ import Columns from "./Columns";
 
 const Board = () => {
 
+    const [playerFunds, setFunds] = useState(1000);
+    const [jackpot, setJackpot] = useState(0);
     const [spin, setSpin] = useState(false);
     const [ring1, setRing1] = useState();
     const [ring2, setRing2] = useState();
     const [ring3, setRing3] = useState();
     const [ring4, setRing4] = useState();
+
+    useEffect(() => {
+        const getJackpot = async () => {
+            await fetch("http://localhost:3001/api/jackpot", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    check: 'check',
+                })
+            })
+            .then(data => data.json())
+            .then(value => setJackpot(value.jackpot))
+        }
+         getJackpot()
+    }, [])
+
 
     let NumsArray = [];
 
@@ -26,7 +46,7 @@ const Board = () => {
             console.log("New Nums =>", newNumber);
             NumsArray.push(newNumber);
         }
-
+       
         return NumsArray;
     }
 
@@ -36,11 +56,29 @@ const Board = () => {
         setTimeout(function () { setRing2(NumsArray[1]) }, 2000);
         setTimeout(function () { setRing3(NumsArray[2]) }, 3000);
         setTimeout(function () { setRing4(NumsArray[3]) }, 4000);
-        setTimeout(() => {setSpin(false)}, 10000);
+        setTimeout(function () {  record(NumsArray) }, 4000);
+        setTimeout(() => { setSpin(false); }, 10000);
+    }
+
+    const record = async (holder) => {
+        await fetch('http://localhost:3001/api/record', {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                numbers: holder
+            })
+        })
+        .then(data  => data.json())
+        .then(result => {
+            result.status ? setFunds(playerFunds + jackpot) : setJackpot(jackpot + 50);
+        })
     }
 
     const play = () => {
         if (!spin) {
+            setFunds(playerFunds - 100);
             setSpin(true);
             setRing1();
             setRing2();
@@ -71,6 +109,7 @@ const Board = () => {
                         </div>
                     </div>
                     <button id="spin-btn" className="btn btn-primary" onClick={() => { play() }}>Spin</button>
+                    <p>Credits: {playerFunds} Jackpot: {jackpot}</p>
                 </div>
 
                 <div className="top-board">
@@ -87,7 +126,7 @@ const Board = () => {
                         <img src={Kitty} />
                     </div>
                 </div>
-                
+
 
                 {/* <div className="footer">
                     
